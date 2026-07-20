@@ -6,7 +6,7 @@ const client = new Client({
   ]
 });
 
-const TOKEN = "MTUyODI0NTQ4Mzg3OTc5MjY3MA.G5iRBX.znKdCm07Z1yHQQ-tmzDIZO60u0oSP7Y3yxS4Sc";
+const TOKEN = process.env.TOKEN;
 
 client.once("ready", () => {
   console.log(`Bot online como ${client.user.tag}`);
@@ -17,8 +17,20 @@ client.on("interactionCreate", async (interaction) => {
 
   if (interaction.commandName === "loja") {
     const loja = new EmbedBuilder()
-      .setTitle("🛒 Loja")
+      .setTitle("🛒 Loja x360")
       .setDescription(
-        "📦 **Produto 1**\nR$10,00\n\n📦 **Produto 2**\nR$20,00"
+        "📦 **Produto 1**\n💰 R$10,00\n\n📦 **Produto 2**\n💰 R$20,00"
       )
-      .setColor("
+      .setColor("Blue");
+
+    await interaction.reply({ embeds: [loja] });
+  }
+
+  if (interaction.commandName === "comprar") {
+    await interaction.reply(
+      "✅ Pedido recebido! Aguarde um vendedor entrar em contato."
+    );
+  }
+});
+
+client.login(TOKEN);
